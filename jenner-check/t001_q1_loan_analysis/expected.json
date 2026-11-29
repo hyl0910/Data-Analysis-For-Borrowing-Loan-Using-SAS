@@ -1,0 +1,23 @@
+{
+  "_captured_at": "2026-11-29T12:02:07.932596Z",
+  "_captured_run_id": "r_7550e4b574d94ca8aeb967fcb9affb4e",
+  "status": "ok",
+  "exit_code": 1,
+  "log_contains": [
+    "NOTE: PROC CORR data=WORK.LOAN_CLEANED",
+    "NOTE: PROC LOGISTIC data=WORK.LOAN_CLEANED",
+    "NOTE: OUTROC dataset WORK.ROC1 written with 6 points."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": [
+      "PROC REG: no regressor values were produced; the Residual plot was not produced.",
+      "There is possibly a quasi-complete separation of data points. The maximum likelihood estimate may not exist.",
+      "The LOGISTIC procedure continues in spite of the above warning. Results shown are based on the last maximum likelihood iteration. Validity of the model fit is questionable."
+    ]
+  }
+}

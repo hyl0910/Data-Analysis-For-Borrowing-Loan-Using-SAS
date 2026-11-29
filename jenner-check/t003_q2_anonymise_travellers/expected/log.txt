@@ -1,0 +1,83 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3          libname mysaslib ".";
+NOTE: Library MYSASLIB assigned path=..
+4
+5          /* small stand-ins for mysaslib.japan_travellers and mysaslib.hk_districts */
+6          data mysaslib.japan_travellers;
+7          length full_name $30 telephone $12 district $20 region $20;
+8          input full_name & $30. telephone $ district & $20. region & $20.;
+9          datalines;
+15         ;
+16         run;
+NOTE: DATA MYSASLIB.JAPAN_TRAVELLERS
+
+NOTE: Processing inline DATALINES (5 lines)
+
+NOTE: The data set MYSASLIB.JAPAN_TRAVELLERS has 5 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+17
+18         data mysaslib.hk_districts;
+19         length district $20 region $20;
+20         input district & $20. region & $20.;
+21         datalines;
+40         ;
+41         run;
+NOTE: DATA MYSASLIB.HK_DISTRICTS
+
+NOTE: Processing inline DATALINES (18 lines)
+
+NOTE: The data set MYSASLIB.HK_DISTRICTS has 18 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+42
+43         data japan;
+44         set MYSASLIB.japan_travellers;
+45         *Anonymised full_name;
+46         First=scan(full_name,1);
+47         Last=scan(full_name,2);
+48         First1=substr(First,2);
+49         Last1=substr(Last,2);
+50         First2=translate(First1,'xxxxxxxxxxxxxxxxxxxxxxxxxx','QWERTYUIOPASDFGHJKLZXCVBNM');
+51         Last2=translate(Last1,'xxxxxxxxxxxxxxxxxxxxxxxxxx','QWERTYUIOPASDFGHJKLZXCVBNM');
+52         FirstF=trim(substr(First,1,1)) !! First2;
+53         LastF=trim(substr(Last,1,1)) !! Last2;
+54         new_full_name=trim(FirstF)!! ' '!!LastF;
+55         drop First Last First1 Last1 First2 Last2 FirstF LastF;
+56
+57         *Anonymised telephone;
+58         new_telephone=trim(substr(telephone,1,4)) !! translate(substr(telephone,4,4),'xxxxxxxxxx','1234567890');
+59
+60         *Anonymised district;
+61         orginal_district=district;
+62         orginal_region=region;
+63         area_no = floor(18*ranuni(33)+1);
+64         set mysaslib.hk_districts point = area_no;
+65         rename district=new_district;
+66         rename region=new_region;
+67         rename orginal_district=district;
+68         rename orginal_region=region;
+69
+70         *Anonymised address;
+71         fake_flat = 'A B C D E F G 1 2 3 4 5 6 7 8';
+72         ran_number = Floor(15*ranuni(100)+1);
+73         new_flat_no = 'flat ' !! scan(fake_flat, ran_number);
+74         fake_floor = '1 12 23 34 45 56 67 65 54 43 32 21';
+75         ran_number2 = Floor(12*ranuni(100)+1);
+76         new_floor_no = scan(fake_floor, ran_number2) !! '/F';
+77         drop fake_flat ran_number fake_floor ran_number2;
+78         new_address = trim(new_flat_no) !! ', ' !! trim(new_floor_no);
+79
+80         run;
+NOTE: DATA WORK.JAPAN
+
+
+NOTE: There were 5 observations read from the data set MYSASLIB.JAPAN_TRAVELLERS.
+NOTE: The data set WORK.JAPAN has 5 observations and 11 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds

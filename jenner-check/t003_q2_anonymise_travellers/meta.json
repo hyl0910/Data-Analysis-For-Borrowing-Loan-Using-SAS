@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_q2_anonymise_travellers",
+  "source_file": "Q2.sas",
+  "source_blob_sha": "b9eaf9f630f1920763deefc82138d637c04af5a9",
+  "source_commit": "60eadae2356b7dedae99ed2ae198252f84ade72b",
+  "notes": "Q2.sas anonymisation DATA step, byte-identical; mysaslib.japan_travellers and mysaslib.hk_districts replaced by small inline stand-ins created in autoexec.sas."
+}

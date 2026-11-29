@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_q1_loan_clustering",
+  "source_file": "Q1.sas",
+  "source_blob_sha": "352218ea8b4a9a47ba66dad31384926d271f24fe",
+  "source_commit": "60eadae2356b7dedae99ed2ae198252f84ade72b",
+  "notes": "Q1.sas PROC STANDARD, PROC FASTCLUS and PROC SGPLOT clustering section; mysaslib libname pointed at \".\", cleaning DATA step from Q1.sas and a 90-row sample of loan_train.xlsx in autoexec.sas so mysaslib.loan_cleaned exists."
+}
