@@ -1,0 +1,134 @@
+                                                   The Jenner System               12:01 Sunday, November 29, 2026     1
+
+
+                                                 The FASTCLUS Procedure
+                           Replace=FULL  Radius=0  Maxclusters=3  Maxiter=100  Converge=0.02                            
+
+                                                     Initial Seeds                                                      
+
+Cluster       TotalIncome    Loan_Amount
+----------------------------------------
+1              2.01432698     4.53306607
+2             -0.70050114    -1.45586549
+3              6.17169346     0.05767712
+
+Minimum Distance Between Initial Seeds = 6.108421
+
+                                                   Iteration History                                                    
+
+Iteration     Criterion          1          2          3
+                        Relative Change in Cluster Seeds
+1                1.1289     0.2353     0.2221     0.2532
+2                0.5841          0          0          0
+
+Convergence criterion is satisfied.
+
+Criterion Based on Final Seeds = 0.5841
+
+                                                    Cluster Summary                                                     
+
+Cluster  Frequency     RMS Std  Maximum Distance   Nearest   Centroid
+                     Deviation         from Seed   Cluster   Distance
+---------------------------------------------------------------------
+1                5      0.9953            1.7592         2     3.8388
+2               81      0.5440            1.9132         1     3.8388
+3                2      1.5468            1.5468         1     4.4863
+
+                                                Statistics for Variables                                                
+
+Variable        Total STD   Within STD    R-Squared  RSQ/(1-RSQ)
+----------------------------------------------------------------
+TotalIncome       1.00000      0.54107     0.713968     2.496114
+Loan_Amount       1.00000      0.64324     0.595758     1.473763
+OVER-ALL          1.00000      0.59436     0.654863     1.897399
+
+Pseudo F Statistic = 80.64
+Approximate Expected Over-All R-Squared = 0.68115
+Cubic Clustering Criterion = -1.176
+WARNING: The two values above are invalid for correlated variables.
+
+                                                     Cluster Means                                                      
+
+Cluster       TotalIncome    Loan_Amount
+----------------------------------------
+1              1.71802288     3.12651526
+2             -0.22106935    -0.18652579
+3              4.65825136    -0.26199352
+
+                                              Cluster Standard Deviations                                               
+
+Cluster       TotalIncome    Loan_Amount
+----------------------------------------
+1             1.076390422    0.907003818
+2             0.442567677    0.629226574
+3             2.140330341    0.452082553
+
+                                   Relationship between Total Income and Loan Amount                                   2
+                                                                                   12:01 Sunday, November 29, 2026
+
+
+                                                 The FASTCLUS Procedure
+                           Replace=FULL  Radius=0  Maxclusters=3  Maxiter=100  Converge=0.02                            
+
+                                                     Initial Seeds                                                      
+
+Cluster        Debt_ratio    Loan_Amount
+----------------------------------------
+1              0.65626377     4.53306607
+2             -1.77068354    -1.45586549
+3              2.62263468     0.55349281
+
+Minimum Distance Between Initial Seeds = 4.438876
+
+                                                   Iteration History                                                    
+
+Iteration     Criterion          1          2          3
+                        Relative Change in Cluster Seeds
+1                1.3430     0.2834     0.3640     0.3955
+2                0.6563     0.0703     0.0150     0.0293
+3                0.6475          0     0.0222     0.0225
+4                0.6405          0     0.0303     0.0232
+5                0.6342          0     0.0125    0.00893
+
+Convergence criterion is satisfied.
+
+Criterion Based on Final Seeds = 0.6329
+
+                                                    Cluster Summary                                                     
+
+Cluster  Frequency     RMS Std  Maximum Distance   Nearest   Centroid
+                     Deviation         from Seed   Cluster   Distance
+---------------------------------------------------------------------
+1                5      0.9431            1.7544         3     3.1388
+2               35      0.6301            1.9430         3     1.5882
+3               48      0.6218            2.4613         2     1.5882
+
+                                                Statistics for Variables                                                
+
+Variable        Total STD   Within STD    R-Squared  RSQ/(1-RSQ)
+----------------------------------------------------------------
+Debt_ratio        1.00000      0.67987     0.548400     1.214349
+Loan_Amount       1.00000      0.60561     0.641666     1.790691
+OVER-ALL          1.00000      0.64381     0.595033     1.469336
+
+Pseudo F Statistic = 62.45
+Approximate Expected Over-All R-Squared = 0.68115
+Cubic Clustering Criterion = -3.549
+WARNING: The two values above are invalid for correlated variables.
+
+                                                     Cluster Means                                                      
+
+Cluster        Debt_ratio    Loan_Amount
+----------------------------------------
+1              0.35311933     3.12651526
+2             -0.90298344    -0.44559444
+3              0.62164216    -0.00076606
+
+                                              Cluster Standard Deviations                                               
+
+Cluster        Debt_ratio    Loan_Amount
+----------------------------------------
+1             0.977785283    0.907003818
+2             0.691488253    0.562153791
+3             0.639275430    0.603886027
+

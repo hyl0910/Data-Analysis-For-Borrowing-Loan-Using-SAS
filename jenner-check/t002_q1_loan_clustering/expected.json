@@ -1,0 +1,17 @@
+{
+  "_captured_at": "2026-11-29T12:02:07.933889Z",
+  "_captured_run_id": "r_7d68c18994cc4b46a3c3b068dbd0a9ca",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set MYSASLIB.LOAN_CLEANED has 88 observations"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

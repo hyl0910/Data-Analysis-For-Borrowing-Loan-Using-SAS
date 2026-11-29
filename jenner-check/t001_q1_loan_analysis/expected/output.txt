@@ -1,0 +1,638 @@
+                                                   The Jenner System               12:01 Sunday, November 29, 2026     1
+
+                            C
+                            o
+                 A          a
+                 p          p
+                 p          p                         C                                              S
+                 l          l                         r                                              e
+                 i          i                         e                                              l
+                 c          c          L              d       T                            D         f
+                 a          a          o              i       o          D                 e    E    _
+                 n          n          a              t       t          e                 p    d    E
+                 t          t          n              _       a          b            M    e    u    m
+                 _          _          _              H       l          t       G    a    n    c    p         S
+                 I          I          A              i       I          _       e    r    d    a    l         t
+                 n          n          m              s       n          r       n    r    e    t    o    A    a
+                 c          c          o        T     t       c          a       d    i    n    i    y    r    t
+         O       o          o          u        e     o       o          t       e    e    t    o    e    e    u
+         b       m          m          n        r     r       m          i       r    d    s    n    d    a    s
+         s       e          e          t        m     y       e          o       N    N    N    N    N    N    N
+
+         1     331600    350000     8800000    360    1     681600    12.9108    1    1    2    0    1    0    1
+         2     316600         0     3600000    360    1     316600    11.3708    0    1    0    0    0    3    1
+         3     416600         0    11600000    360    0     416600    27.8445    0    0    0    0    0    3    0
+         4     206000    220900    13400000    360    1     426900    31.3891    1    0    0    0    0    3    1
+         5     566700    266700    18000000    360    1     833400    21.5983    1    1    .    0    0    1    1
+         6     358300         0     9600000    360    1     358300    26.7932    .    0    0    0    0    0    0
+         7     208300    408300    16000000    360    .     616600    25.9488    .    1    0    0    1    3    1
+         8    1083300         0    23400000    360    1    1083300    21.6007    1    1    0    0    0    3    1
+         9     233300    241700    13600000    360    1     475000    28.6316    1    1    0    0    0    0    1
+        10     317300    302100    13700000    360    1     619400    22.1182    1    1    0    0    0    0    1
+
+                                                   The Jenner System               12:01 Sunday, November 29, 2026     2
+
+                                                   The CORR Procedure
+
+ 1  With Variables:  Loan_Amount
+11       Variables:  GenderN  MarriedN DependentsN EducationN Self_EmployedN Applicant_Income Coapplicant_Income Term     Credit_History TotalIncome Debt_ratio
+
+
+                                                   Simple Statistics
+
+         Variable                   N            Mean        Std Dev         Sum        Minimum         Maximum
+
+         Loan_Amount               88  14757954.54545  7664138.33759    1.2987E9  3600000.00000  49500000.00000
+         GenderN                   86         0.80233        0.40058    69.00000        0.00000         1.00000
+         MarriedN                  87         0.64368        0.48169    56.00000        0.00000         1.00000
+         DependentsN               85         0.69412        0.93889    59.00000        0.00000         3.00000
+         EducationN                88         0.22727        0.42147    20.00000        0.00000         1.00000
+         Self_EmployedN            83         0.14458        0.35381    12.00000        0.00000         1.00000
+         Applicant_Income          88    483194.31818   436472.31966    42521100   150000.00000   3771900.00000
+         Coapplicant_Income        88    185613.63636   287396.74095    16334000        0.00000   2000000.00000
+         Term                      86       346.32558       54.32959       29784       84.00000       480.00000
+         Credit_History            80         0.85000        0.35932    68.00000        0.00000         1.00000
+         TotalIncome               88    668807.95455   502794.26021    58855100   196300.00000   3771900.00000
+         Debt_ratio                88        24.55123        7.44369        2161        4.02980        44.37870
+
+
+                                                                         Pearson Correlation Coefficients
+                                                                              Number of Observations
+
+                  GenderN      MarriedN   DependentsN    EducationN  Self_EmployedN  Applicant_Income  Coapplicant_Income          Term  Credit_History   TotalIncome    Debt_ratio
+
+Loan_Amount       0.26458       0.10447       0.21771      -0.22261         0.03417           0.32107             0.37255       0.03420        -0.21031       0.49167       0.31284
+                       86            87            85            88              83                88                  88            86              80            88            88
+                                                   The Jenner System               12:01 Sunday, November 29, 2026     3
+
+                                                   The CORR Procedure
+
+ 1  With Variables:  StatusN
+12       Variables:  GenderN  MarriedN DependentsN EducationN Self_EmployedN Applicant_Income Coapplicant_Income Loan_Amount Term     Credit_History TotalIncome Debt_ratio
+
+
+                                                   Simple Statistics
+
+         Variable                   N            Mean        Std Dev         Sum        Minimum         Maximum
+
+         StatusN                   88         0.69318        0.46382    61.00000        0.00000         1.00000
+         GenderN                   86         0.80233        0.40058    69.00000        0.00000         1.00000
+         MarriedN                  87         0.64368        0.48169    56.00000        0.00000         1.00000
+         DependentsN               85         0.69412        0.93889    59.00000        0.00000         3.00000
+         EducationN                88         0.22727        0.42147    20.00000        0.00000         1.00000
+         Self_EmployedN            83         0.14458        0.35381    12.00000        0.00000         1.00000
+         Applicant_Income          88    483194.31818   436472.31966    42521100   150000.00000   3771900.00000
+         Coapplicant_Income        88    185613.63636   287396.74095    16334000        0.00000   2000000.00000
+         Loan_Amount               88  14757954.54545  7664138.33759    1.2987E9  3600000.00000  49500000.00000
+         Term                      86       346.32558       54.32959       29784       84.00000       480.00000
+         Credit_History            80         0.85000        0.35932    68.00000        0.00000         1.00000
+         TotalIncome               88    668807.95455   502794.26021    58855100   196300.00000   3771900.00000
+         Debt_ratio                88        24.55123        7.44369        2161        4.02980        44.37870
+
+
+                                                                              Pearson Correlation Coefficients
+                                                                                   Number of Observations
+
+              GenderN      MarriedN   DependentsN    EducationN  Self_EmployedN  Applicant_Income  Coapplicant_Income   Loan_Amount          Term  Credit_History   TotalIncome    Debt_ratio
+
+StatusN       0.05470       0.01968      -0.05342      -0.16838        -0.10347           0.01573            -0.10554      -0.25491       0.17942         0.66132      -0.04667      -0.18854
+                   86            87            85            88              83                88                  88            88            86              80            88            88
+                                           Stepwise selection of loan amount       12:01 Sunday, November 29, 2026     4
+
+                                                   The REG Procedure
+                                                     Model: MODEL1                                                      
+                                            Dependent Variable: Loan_Amount                                             
+
+                                  Number of Observations Read                       88
+                                  Number of Observations Used                       71
+                                  Number of Observations with Missing Values        17
+
+                                               Stepwise Selection: Step 1
+                           Variable TotalIncome Entered: R-Square = 0.2380 and C(p) = 81.0304
+
+
+                                                 Analysis of Variance                          
+
+                                                     Sum of        Mean
+                        Source                 DF      Squares       Square   F Value    Pr > F
+                        ---------------  --------  -----------  -----------  --------  --------
+                        Model                   1  9.748607E14  9.748607E14     21.55    <.0001
+                        Error                  69  3.120778E15  4.522866E13                    
+                        Corrected Total        70  4.095638E15                                 
+
+                    Variable     Parameter Estimate  Standard Error   Type II SS   F Value    Pr > F
+                    -----------  ------------------  --------------  -----------  --------  --------
+                    Intercept               9630801         1280378  2.558952E15     56.58    <.0001
+                    TotalIncome             6.83135         1.47144  9.748607E14     21.55    <.0001
+
+                                            Bounds on condition number: 1, 1
+
+
+                                               Stepwise Selection: Step 2
+                           Variable Debt_ratio Entered: R-Square = 0.5823 and C(p) = 16.1398
+
+
+                                                 Analysis of Variance                          
+
+                                                     Sum of        Mean
+                        Source                 DF      Squares       Square   F Value    Pr > F
+                        ---------------  --------  -----------  -----------  --------  --------
+                        Model                   2  2.385048E15  1.192524E15     47.41    <.0001
+                        Error                  68  1.710591E15  2.515575E13                    
+                        Corrected Total        70  4.095638E15                                 
+
+                    Variable     Parameter Estimate  Standard Error   Type II SS   F Value    Pr > F
+                    -----------  ------------------  --------------  -----------  --------  --------
+                    Intercept             -10813037         2892654  3.515115E14     13.97    0.0004
+                    TotalIncome            11.53625         1.26456  2.093582E15     83.22    <.0001
+                    Debt_ratio               724683           96790  1.410187E15     56.06    <.0001
+
+                                       Bounds on condition number: 1.3279, 5.3116
+
+
+                                               Stepwise Selection: Step 3
+                         Variable Applicant_Income Entered: R-Square = 0.6303 and C(p) = 8.8317
+
+
+                                                 Analysis of Variance                          
+
+                                                     Sum of        Mean
+                        Source                 DF      Squares       Square   F Value    Pr > F
+                        ---------------  --------  -----------  -----------  --------  --------
+                        Model                   3  2.581282E15  8.604272E14     38.07    <.0001
+                        Error                  67  1.514357E15  2.260234E13                    
+                        Corrected Total        70  4.095638E15                                 
+
+                 Variable          Parameter Estimate  Standard Error   Type II SS   F Value    Pr > F
+                 ----------------  ------------------  --------------  -----------  --------  --------
+                 Intercept                  -10564780         2743213  3.352395E14     14.83    0.0003
+                 Applicant_Income            -6.28720         2.13377  1.962341E14      8.68    0.0044
+                 TotalIncome                 15.88745         1.90197   1.57708E15     69.78    <.0001
+                 Debt_ratio                    717918           91775  1.383117E15     61.19    <.0001
+
+                                       Bounds on condition number: 3.3434, 23.187
+
+
+                                               Stepwise Selection: Step 4
+                             Variable MarriedN Entered: R-Square = 0.6572 and C(p) = 5.5944
+
+
+                                                 Analysis of Variance                          
+
+                                                     Sum of        Mean
+                        Source                 DF      Squares       Square   F Value    Pr > F
+                        ---------------  --------  -----------  -----------  --------  --------
+                        Model                   4  2.691693E15  6.729234E14     31.63    <.0001
+                        Error                  66  1.403945E15  2.127189E13                    
+                        Corrected Total        70  4.095638E15                                 
+
+                 Variable          Parameter Estimate  Standard Error   Type II SS   F Value    Pr > F
+                 ----------------  ------------------  --------------  -----------  --------  --------
+                 Intercept                  -12699305         2821357   4.30973E14     20.26    <.0001
+                 Applicant_Income            -5.51174         2.09781  1.468423E14      6.90    0.0107
+                 TotalIncome                 15.52677         1.85192   1.49528E15     70.29    <.0001
+                 Debt_ratio                    725248           89091  1.409662E15     66.27    <.0001
+                 MarriedN                     2706306         1187879  1.104118E14      5.19    0.0260
+
+                                       Bounds on condition number: 3.368, 35.478
+
+
+                                               Stepwise Selection: Step 5
+                             Variable StatusN Entered: R-Square = 0.6714 and C(p) = 4.8314
+
+
+                                                 Analysis of Variance                          
+
+                                                     Sum of        Mean
+                        Source                 DF      Squares       Square   F Value    Pr > F
+                        ---------------  --------  -----------  -----------  --------  --------
+                        Model                   5  2.749945E15   5.49989E14     26.57    <.0001
+                        Error                  65  1.345693E15  2.070297E13                    
+                        Corrected Total        70  4.095638E15                                 
+
+                 Variable          Parameter Estimate  Standard Error   Type II SS   F Value    Pr > F
+                 ----------------  ------------------  --------------  -----------  --------  --------
+                 Intercept                  -10347627         3116521  2.282308E14     11.02    0.0015
+                 Applicant_Income            -5.03674         2.08885  1.203696E14      5.81    0.0187
+                 TotalIncome                 14.89764         1.86509  1.320893E15     63.80    <.0001
+                 Debt_ratio                    694031           89840  1.235527E15     59.68    <.0001
+                 MarriedN                     2756358         1172266  1.144594E14      5.53    0.0217
+                 StatusN                     -2051859         1223236  5.825148E13      2.81    0.0983
+
+                                       Bounds on condition number: 3.5099, 50.997
+
+
+                                               Stepwise Selection: Step 6
+                             Variable StatusN Removed: R-Square = 0.6572 and C(p) = 5.5944
+
+
+                                                 Analysis of Variance                          
+
+                                                     Sum of        Mean
+                        Source                 DF      Squares       Square   F Value    Pr > F
+                        ---------------  --------  -----------  -----------  --------  --------
+                        Model                   4  2.691693E15  6.729234E14     31.63    <.0001
+                        Error                  66  1.403945E15  2.127189E13                    
+                        Corrected Total        70  4.095638E15                                 
+
+                 Variable          Parameter Estimate  Standard Error   Type II SS   F Value    Pr > F
+                 ----------------  ------------------  --------------  -----------  --------  --------
+                 Intercept                  -12699305         2821357   4.30973E14     20.26    <.0001
+                 Applicant_Income            -5.51174         2.09781  1.468423E14      6.90    0.0107
+                 TotalIncome                 15.52677         1.85192   1.49528E15     70.29    <.0001
+                 Debt_ratio                    725248           89091  1.409662E15     66.27    <.0001
+                 MarriedN                     2706306         1187879  1.104118E14      5.19    0.0260
+
+                                       Bounds on condition number: 3.368, 35.478
+
+
+                  Stepwise selection stops because the variable to be entered is the one just removed.
+
+
+                                               Summary of Stepwise Selection                                                
+
+    Step  Variable Entered  Variable Removed  Number Vars In  Partial R-Square  Model R-Square      C(p)   F Value    Pr > F
+--------  ----------------  ----------------  --------------  ----------------  --------------  --------  --------  --------
+       1  TotalIncome                                      1            0.2380          0.2380   81.0304     21.55    <.0001
+       2  Debt_ratio                                       2            0.3443          0.5823   16.1398     56.06    <.0001
+       3  Applicant_Income                                 3            0.0479          0.6303    8.8317      8.68    0.0044
+       4  MarriedN                                         4            0.0270          0.6572    5.5944      5.19    0.0260
+       5  StatusN                                          5            0.0142          0.6714    4.8314      2.81    0.0983
+       6                    StatusN                        4            0.0142          0.6572    5.5944      2.81    0.0983
+
+                                               Regression for loan amount          12:01 Sunday, November 29, 2026     5
+
+                                                   The REG Procedure
+                                                     Model: MODEL1                                                      
+                                            Dependent Variable: Loan_Amount                                             
+
+                                  Number of Observations Read                       88
+                                  Number of Observations Used                       82
+                                  Number of Observations with Missing Values         6
+
+                                                 Analysis of Variance                          
+
+                                                     Sum of        Mean
+                        Source                 DF      Squares       Square   F Value    Pr > F
+                        ---------------  --------  -----------  -----------  --------  --------
+                        Model                   5  2.661189E15  5.322378E14     25.09    <.0001
+                        Error                  76  1.612272E15   2.12141E13                    
+                        Corrected Total        81  4.273461E15                                 
+
+                              Root MSE         4605876.54201    R-Square            0.6227
+                              Dependent Mean  14257317.07317    Adj R-Sq            0.5979
+                              Coeff Var             32.30535
+
+                                                  Parameter Estimates                          
+
+                        Variable              DF   Estimate  Standard Error   t Value  Pr > |t|
+                        --------------  --------  ---------  --------------  --------  --------
+                        Intercept              1  -11092813         2653877     -4.18    <.0001
+                        TotalIncome            1   11.29133         1.16250      9.71    <.0001
+                        Debt_ratio             1     674717           81479      8.28    <.0001
+                        MarriedN               1    3033225         1071741      2.83    0.0059
+                        EducationN             1   -1814582         1240123     -1.46    0.1475
+                        Self_EmployedN         1     241997         1450284      0.17    0.8679
+
+                                                   Output Statistics                                       
+
+                                                                     95% CL Predict
+                      Dependent      Predicted     Std Error                                               
+                 Obs   Variable          Value  Mean Predict                                       Residual
+            --------  ---------  -------------  ------------  --------------  -------------  --------------
+                   1    8800000   8589714.6292  1684775.0639   -1178128.0428  18357557.3012     210285.3708
+                   2    3600000   3187329.8812  1455469.2901   -6433188.8837  12807848.6462     412670.1188
+                   3   11600000  12398284.4045   990356.8151    3015222.1155  21781346.6934    -798284.4045
+                   4   13400000  14906206.8620  1067113.6653    5489821.7662  24322591.9578   -1506206.8620
+                   5   18000000  15923328.5522   740215.7656    6632219.9952  25214437.1092    2076671.4478
+                   6    9600000  11030693.4680  1004571.3708    1641639.0217  20419747.9144   -1430693.4680
+                   7   16000000  16652708.1600  1390677.6200    7070282.3411  26235133.9789    -652708.1600
+                   8   23400000  18746645.7303   816971.7355    9430057.3537  28063234.1070    4653354.2697
+                   9   13600000  16622008.8760   834109.7836    7299398.5300  25944619.2220   -3022008.8760
+                  10   13700000  13857774.2852   752226.5527    4562839.9658  23152708.6045    -157774.2852
+                  11   13700000  16658324.4622   833505.1260    7335928.6416  25980720.2828   -2958324.4622
+                  12   20900000  14168064.5795   984016.8711    4787648.5799  23548480.5791    6731935.4205
+                  13   12000000                            .                                              .
+                  14   10300000  13692677.2763  1078571.9142    4271115.0792  23114239.4734   -3392677.2763
+                  15   15200000  34215922.5044  3210090.7095   23034355.8322  45397489.1765  -19015922.5044
+                  16    6600000  10413583.6914  1496952.5706     767848.1182  20059319.2647   -3813583.6914
+                  17   11800000  15307999.9114   813339.4276    5992672.2922  24623327.5307   -3507999.9114
+                  18   12600000  12329548.0603   966769.3331    2956248.8706  21702847.2499     270451.9397
+                  19   14000000  16656343.4284   824453.1740    7337141.1202  25975545.7366   -2656343.4284
+                  20   16000000                            .                                              .
+                  21   37600000  26180918.4572  1682311.4477   16414760.2892  35947076.6253   11419081.5428
+                  22    7400000   8248564.4915  1062185.0946   -1165609.9019  17662738.8850    -848564.4915
+                  23   11600000  12569643.5822  1158525.8264    3110502.6277  22028784.5366    -969643.5822
+                  24   12200000  13938434.4341   766373.4585    4638917.0353  23237951.8329   -1738434.4341
+                  25   13200000  12146835.6068   877734.3638    2808350.9726  21485320.2410    1053164.3932
+                  26   34900000  28714156.2681  1852058.3635   18826907.0830  38601405.4533    6185843.7319
+                  27   18500000  12874470.3484   952597.0871    3506928.7842  22242011.9126    5625529.6516
+                  28   11600000  12074562.8381   813158.7773    2759297.7795  21389827.8966    -474562.8381
+                  29   40500000                            .                                              .
+                  30   15500000                            .                                              .
+                  31   14000000  13029982.8377   807262.5194    3716752.3018  22343213.3736     970017.1623
+                  32   21000000  18745304.4875   793630.1169    9436722.8341  28053886.1409    2254695.5125
+                  33   15000000  17683634.7836   869132.9466    8348341.9345  27018927.6326   -2683634.7836
+                  34   10800000  11853609.7776   819430.8059    2536164.7771  21171054.7781   -1053609.7776
+                  35    7000000   6841062.9272  1118853.6489   -2599114.8462  16281240.7006     158937.0728
+                  36   11200000  13035238.6485  1023312.5824    3638159.3091  22432317.9879   -1835238.6485
+                  37   10500000  11273602.3699  1487669.6534    1633565.4561  20913639.2837    -773602.3699
+                  38   25500000                            .                                              .
+                  39   12800000  12815698.4228   786668.2893    3509461.2111  22121935.6344     -15698.4228
+                  40   16200000  18194632.0139  1426360.2262    8591423.1596  27797840.8683   -1994632.0139
+                  41   20000000  19331334.0212   865207.3130    9997487.7962  28665180.2462     668665.9788
+                  42   20500000  22010040.1689  1570671.9442   12317915.9886  31702164.3491   -1510040.1689
+                  43    8100000   4158802.0367  1437602.7602   -5451054.5091  13768658.5825    3941197.9633
+                  44   10400000  11262713.3358   848883.8622    1934814.5437  20590612.1280    -862713.3358
+                  45    4800000   -761812.4823  1814578.5611  -10621455.7401   9097830.7755    5561812.4823
+                  46    9600000  14706307.3776   850726.5036    5377742.7042  24034872.0510   -5106307.3776
+                  47    8100000  13761532.1144   861480.7033    4429053.3187  23094010.9101   -5661532.1144
+                  48   17300000  22475321.2179  1717262.3197   12685062.3809  32265580.0550   -5175321.2179
+                  49   14800000  16722524.9102   805583.7556    7409871.0100  26035178.8103   -1922524.9102
+                  50   17200000  16098438.2701   730734.2299    6810307.4380  25386569.1023    1101561.7299
+                  51    9500000   9784045.9423  1274885.7156     265719.3263  19302372.5584    -284045.9423
+                  52   12000000  12958412.0665  1000402.7289    3571123.3663  22345700.7668    -958412.0665
+                  53    8400000  11630499.4544  1044135.6496    2224338.0932  21036660.8156   -3230499.4544
+                  54   13900000  15220370.5557   757068.5223    5923876.9733  24516864.1380   -1320370.5557
+                  55   25000000  21955991.9241  1002435.1655   12567843.2036  31344140.6445    3044008.0759
+                  56   12300000  12656347.3542  1158560.6917    3197189.4606  22115505.2477    -356347.3542
+                  57   10300000  17401380.5492  1925851.9730    7458364.3008  27344396.7975   -7101380.5492
+                  58   18600000  16839361.8828  1243533.4412    7337502.4078  26341221.3578    1760638.1172
+                  59   12300000  14839628.8376   781802.9374    5535018.1503  24144239.5250   -2539628.8376
+                  60   11000000  12281877.5258  1158104.2621    2822941.3474  21740813.7041   -1281877.5258
+                  61    9600000  13094922.0467  1419430.3076    3495787.1144  22694056.9790   -3494922.0467
+                  62   49500000  30789051.6107  1600041.9011   21077889.4461  40500213.7754   18710948.3893
+                  63   12000000  12527218.4471   793308.1003    3218745.6775  21835691.2167    -527218.4471
+                  64   12800000   9291879.7254  1697791.1677    -484898.7983  19068658.2492    3508120.2746
+                  65   21000000  15120383.7658   925734.8228    5763531.3494  24477236.1821    5879616.2342
+                  66   19000000  21939303.0280  2247854.6100   11731723.6278  32146882.4282   -2939303.0280
+                  67    4500000   2285751.2911  1629386.5678   -7444746.4627  12016249.0449    2214248.7089
+                  68   13600000  12171042.7031   945235.5463    2806459.6656  21535625.7405    1428957.2969
+                  69   12900000  13537202.9477   760822.1286    4239493.8861  22834912.0093    -637202.9477
+                  70   19600000  13365002.5853  1038551.1326    3961294.0102  22768711.1603    6234997.4147
+                  71    8400000   6958512.8569  1113065.2341   -2478950.1891  16395975.9028    1441487.1431
+                  72   13000000  14297873.7334   755968.3916    5001735.2823  23594012.1846   -1297873.7334
+                  73   10000000  13832683.6401  1094316.3815    4403922.2724  23261445.0078   -3832683.6401
+                  74   20100000                            .                                              .
+                  75   15400000  15890868.9556  1470947.5614    6261016.4564  25520721.4549    -490868.9556
+                  76    9600000   9465237.7481  1700533.8787    -313431.4342  19243906.9304     134762.2519
+                  77   11100000  10678319.9483  1179855.0993    1208726.8436  20147913.0530     421680.0517
+                  78    5300000   7526110.5054  1298142.4390   -2004677.1475  17056898.1583   -2226110.5054
+                  79    8700000   7659015.9266  1787472.0051   -2180966.4909  17498998.3440    1040984.0734
+                  80    8100000   9619979.4644  1183456.8039     148603.7230  19091355.2058   -1519979.4644
+                  81   31100000  21744867.2401  1250218.4613   12239528.6103  31250205.8700    9355132.7599
+                  82   12000000   7617919.7755  1318479.5977   -1923935.5498  17159775.1008    4382080.2245
+                  83   20000000  16634140.9506   856773.0922    7303381.3960  25964900.5053    3365859.0494
+                  84   12400000  15908081.4845  1262540.0620    6396284.6963  25419878.2727   -3508081.4845
+                  85   12200000  16829364.0814  1730416.6324    7029921.8534  26628806.3093   -4629364.0814
+                  86   17800000  18505824.8129  1353529.9979    8944522.0796  28067127.5463    -705824.8129
+                  87    9500000  10799847.3645   870055.6468    1464213.5759  20135481.1530   -1299847.3645
+                  88   23600000  20098965.2402   848516.2017   10771199.1435  29426731.3368    3501034.7598
+
+                                                  Residual Statistics            
+
+                                          
+                                       Sum of Residuals                         0
+                                       Sum of Squared Residuals       1.612272E15
+                                       Predicted Residual SS (PRESS)  2.913561E15
+
+                                               Regression for loan amount          12:01 Sunday, November 29, 2026     6
+
+                                                 The LOGISTIC Procedure
+                                                   Model Information              
+
+                                      Data Set                   WORK.LOAN_CLEANED
+                                      Response Variable          StatusN          
+                                      Number of Response Levels  2                
+                                      Model                      binary logit     
+                                      Optimization Technique     Fisher's scoring 
+
+                                         Number of Observations Read        88
+                                         Number of Observations Used        71
+
+                                                    Response Profile            
+                                           Probability modeled is StatusN='0'   
+
+                                        Ordered Value  StatusN   Total Frequency
+                                        -------------  --------  ---------------
+                                                    1  0                      21
+                                                    2  1                      50
+
+                                               Step 0. Intercept entered:
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+                                                   -2 Log L = 86.228
+
+                                                Residual Chi-Square Test    
+
+                                            Chi-Square        DF  Pr > ChiSq
+                                            ----------  --------  ----------
+                                               42.3932        12      <.0001
+
+                                         Step 1. Effect Credit_History entered:
+
+                                                Model Convergence Status             
+
+                                   Quasi-complete separation of data points detected.
+
+WARNING: The maximum likelihood estimate may not exist.                                                                                                                              
+WARNING: The LOGISTIC procedure continues in spite of the above warning. Results shown are based on the last maximum likelihood iteration. Validity of the model fit is questionable.
+
+                                                 Model Fit Statistics                
+
+                                  Criterion  Intercept Only  Intercept and Covariates
+                                  ---------  --------------  ------------------------
+                                  AIC                88.228                    58.068
+                                  SC                 90.491                    62.593
+                                  -2 Log L           86.228                    54.068
+
+                                         Testing Global Null Hypothesis: BETA=0      
+
+                                   Test              Chi-Square        DF  Pr > ChiSq
+                                   ----------------  ----------  --------  ----------
+                                   Likelihood Ratio     32.1608         1      <.0001
+                                   Score                30.9921         1      <.0001
+                                   Wald                  0.0170         1      0.8961
+
+                                                Residual Chi-Square Test    
+
+                                            Chi-Square        DF  Pr > ChiSq
+                                            ----------  --------  ----------
+                                               20.8381        11      0.0351
+
+                                       Step 2. Effect Credit_History is removed:
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+                                                   -2 Log L = 86.228
+
+                                                Residual Chi-Square Test    
+
+                                            Chi-Square        DF  Pr > ChiSq
+                                            ----------  --------  ----------
+                                               42.3932        12      <.0001
+
+      NOTE: Model building terminates because the last effect entered is removed by the Wald statistic criterion.
+
+                                             Summary of Stepwise Selection                                        
+
+                            Effect
+          Step  Entered         Removed               DF  Number In  Score Chi-Square  Wald Chi-Square  Pr > ChiSq
+      --------  --------------  --------------  --------  ---------  ----------------  ---------------  ----------
+             1  Credit_History                         1          1           30.9921                       <.0001
+             2                  Credit_History         1          0                             0.0170      0.8961
+
+                                        Analysis of Maximum Likelihood Estimates                 
+
+                       Parameter        DF  Estimate  Standard Error  Wald Chi-Square  Pr > ChiSq
+                       ---------  --------  --------  --------------  ---------------  ----------
+                       Intercept         1   -0.8675          0.2600          11.1294      0.0008
+
+                             Association of Predicted Probabilities and Observed Responses
+
+                             Percent Concordant       0.0  Somers' D     0.000
+                             Percent Discordant       0.0  Gamma             .
+                             Percent Tied           100.0  Tau-a         0.000
+                             Pairs                   1050  c             0.500
+
+                                                 Regression for status             12:01 Sunday, November 29, 2026     7
+
+                                                 The LOGISTIC Procedure
+                                                   Model Information              
+
+                                      Data Set                   WORK.LOAN_CLEANED
+                                      Response Variable          StatusN          
+                                      Number of Response Levels  2                
+                                      Model                      binary logit     
+                                      Optimization Technique     Fisher's scoring 
+
+                                         Number of Observations Read        88
+                                         Number of Observations Used        80
+
+                                                    Response Profile            
+                                           Probability modeled is StatusN='0'   
+
+                                        Ordered Value  StatusN   Total Frequency
+                                        -------------  --------  ---------------
+                                                    1  0                      23
+                                                    2  1                      57
+
+                                                Model Convergence Status             
+
+                                   Quasi-complete separation of data points detected.
+
+WARNING: The maximum likelihood estimate may not exist.                                                                                                                              
+WARNING: The LOGISTIC procedure continues in spite of the above warning. Results shown are based on the last maximum likelihood iteration. Validity of the model fit is questionable.
+
+                                                 Model Fit Statistics                
+
+                                  Criterion  Intercept Only  Intercept and Covariates
+                                  ---------  --------------  ------------------------
+                                  AIC                97.984                    65.841
+                                  SC                100.366                    72.987
+                                  -2 Log L           95.984                    59.841
+
+                                         Testing Global Null Hypothesis: BETA=0      
+
+                                   Test              Chi-Square        DF  Pr > ChiSq
+                                   ----------------  ----------  --------  ----------
+                                   Likelihood Ratio     36.1430         2      <.0001
+                                   Score                35.1912         2      <.0001
+                                   Wald                  0.3644         2      0.8334
+
+                                       Analysis of Maximum Likelihood Estimates                         
+
+               Parameter             DF  Estimate  Standard Error  Wald Chi-Square  Pr > ChiSq  Exp(Est)
+               --------------  --------  --------  --------------  ---------------  ----------  --------
+               Intercept              1   11.9896         99.3739           0.0146      0.9040   1.611E5
+               Credit_History         1  -13.4075         99.3731           0.0182      0.8927     0.000
+               AreaN                  1   -0.1527          0.2595           0.3465      0.5561     0.858
+
+                                                  Odds Ratio Estimates                   
+
+                                                               95% Wald Confidence Limits
+                               Effect          Point Estimate                            
+                               --------------  --------------  ------------  ------------
+                               Credit_History          <0.001        <0.001      >999.999
+                               AreaN                    0.858         0.516         1.427
+
+                             Association of Predicted Probabilities and Observed Responses
+
+                             Percent Concordant      70.2  Somers' D     0.553
+                             Percent Discordant      14.9  Gamma         0.650
+                             Percent Tied            15.0  Tau-a         0.229
+                             Pairs                   1311  c             0.777
+
+                                       Partition for the Hosmer and Lemeshow Test        
+
+                                                      StatusN = 0         StatusN = 1
+                                  Group     Total  Observed  Expected  Observed  Expected
+                               --------  --------  --------  --------  --------  --------
+                                      1        29         3      3.85        26     25.15
+                                      2        20         6      3.44        14     16.56
+                                      3        19         2      3.70        17     15.30
+                                      4        12        12     12.00         0      0.00
+
+                                        Hosmer and Lemeshow Goodness-of-Fit Test
+
+                                        Chi-Square        DF  Pr > ChiSq
+                                        ----------  --------  ----------
+                                            3.4870         2      0.1749
+
+                                Classification Table
+
+ Prob              Correct                Incorrect                  Percentages
+Level     Event   Non-Event    Event    Non-Event    Correct  Sensitivity  Specificity   Pos Pred   Neg Pred
+-----     -----   ---------    -----    ---------    -------  -----------  -----------  ---------  ---------
+0.100        23           0       57            0       28.8        100.0          0.0       28.8          .
+0.120        20           0       57            3       25.0         87.0          0.0       26.0        0.0
+0.140        20          26       31            3       57.5         87.0         45.6       39.2       89.7
+0.160        14          26       31            9       50.0         60.9         45.6       31.1       74.3
+0.180        12          40       17           11       65.0         52.2         70.2       41.4       78.4
+0.200        12          40       17           11       65.0         52.2         70.2       41.4       78.4
+0.220        12          57        0           11       86.3         52.2        100.0      100.0       83.8
+0.240        12          57        0           11       86.3         52.2        100.0      100.0       83.8
+0.260        12          57        0           11       86.3         52.2        100.0      100.0       83.8
+0.280        12          57        0           11       86.3         52.2        100.0      100.0       83.8
+0.300        12          57        0           11       86.3         52.2        100.0      100.0       83.8
+0.320        12          57        0           11       86.3         52.2        100.0      100.0       83.8
+0.340        12          57        0           11       86.3         52.2        100.0      100.0       83.8
+0.360        12          57        0           11       86.3         52.2        100.0      100.0       83.8
+0.380        12          57        0           11       86.3         52.2        100.0      100.0       83.8
+0.400        12          57        0           11       86.3         52.2        100.0      100.0       83.8
+0.420        12          57        0           11       86.3         52.2        100.0      100.0       83.8
+0.440        12          57        0           11       86.3         52.2        100.0      100.0       83.8
+0.460        12          57        0           11       86.3         52.2        100.0      100.0       83.8
+0.480        12          57        0           11       86.3         52.2        100.0      100.0       83.8
+0.500        12          57        0           11       86.3         52.2        100.0      100.0       83.8
+0.520        12          57        0           11       86.3         52.2        100.0      100.0       83.8
+0.540        12          57        0           11       86.3         52.2        100.0      100.0       83.8
+0.560        12          57        0           11       86.3         52.2        100.0      100.0       83.8
+0.580        12          57        0           11       86.3         52.2        100.0      100.0       83.8
+0.600        12          57        0           11       86.3         52.2        100.0      100.0       83.8
+0.620        12          57        0           11       86.3         52.2        100.0      100.0       83.8
+0.640        12          57        0           11       86.3         52.2        100.0      100.0       83.8
+0.660        12          57        0           11       86.3         52.2        100.0      100.0       83.8
+0.680        12          57        0           11       86.3         52.2        100.0      100.0       83.8
+0.700        12          57        0           11       86.3         52.2        100.0      100.0       83.8
+0.720        12          57        0           11       86.3         52.2        100.0      100.0       83.8
+0.740        12          57        0           11       86.3         52.2        100.0      100.0       83.8
+0.760        12          57        0           11       86.3         52.2        100.0      100.0       83.8
+0.780        12          57        0           11       86.3         52.2        100.0      100.0       83.8
+0.800        12          57        0           11       86.3         52.2        100.0      100.0       83.8
+0.820        12          57        0           11       86.3         52.2        100.0      100.0       83.8
+0.840        12          57        0           11       86.3         52.2        100.0      100.0       83.8
+0.860        12          57        0           11       86.3         52.2        100.0      100.0       83.8
+0.880        12          57        0           11       86.3         52.2        100.0      100.0       83.8
+0.900        12          57        0           11       86.3         52.2        100.0      100.0       83.8
+0.920        12          57        0           11       86.3         52.2        100.0      100.0       83.8
+0.940        12          57        0           11       86.3         52.2        100.0      100.0       83.8
+0.960        12          57        0           11       86.3         52.2        100.0      100.0       83.8
+0.980        12          57        0           11       86.3         52.2        100.0      100.0       83.8
+1.000         0          57        0           23       71.3          0.0        100.0          .       71.3
+

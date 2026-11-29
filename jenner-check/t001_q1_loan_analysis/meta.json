@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_q1_loan_analysis",
+  "source_file": "Q1.sas",
+  "source_blob_sha": "352218ea8b4a9a47ba66dad31384926d271f24fe",
+  "source_commit": "60eadae2356b7dedae99ed2ae198252f84ade72b",
+  "notes": "Q1.sas data cleaning, PROC CORR, PROC REG and PROC LOGISTIC (stepwise and final models); PROC IMPORT of loan_train.csv replaced by a 90-row sample of loan_train.xlsx as an inline DATA step in autoexec.sas; clustering section is in t002."
+}

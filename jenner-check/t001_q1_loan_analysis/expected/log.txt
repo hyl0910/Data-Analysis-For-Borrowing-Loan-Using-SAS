@@ -1,0 +1,154 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* 90-row sample of loan_train.xlsx, standing in for the PROC IMPORT of loan_train.csv */
+5          data loan;
+6          infile datalines dsd truncover;
+7          length Gender $6 Married $3 Dependents $2 Education $13 Self_Employed $3 Area $9 Status $1;
+8          input Gender $ Married $ Dependents $ Education $ Self_Employed $ Applicant_Income Coapplicant_Income Loan_Amount Term Credit_History Area $ Status $;
+9          datalines;
+100        ;
+101        run;
+NOTE: DATA WORK.LOAN
+
+NOTE: Processing inline DATALINES (90 lines)
+
+NOTE: The data set WORK.LOAN has 90 observations and 12 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+102
+103        /* Data cleaning */
+104        DATA loan_cleaned ;
+105        SET loan;
+106        IF missing(Gender) THEN Gender=" ";
+107        ELSE IF Gender="Male" THEN Gender="1";
+108        ELSE Gender="0";
+109
+110
+111        IF missing(Married) THEN Married=" ";
+112        ELSE IF Married="Yes" THEN Married="1";
+113        ELSE Married="0";
+114
+115
+116        IF missing(Dependents) THEN Dependents=" ";
+117        ELSE IF Dependents="3+" THEN Dependents="3";
+118
+119        IF Education="Graduate" THEN Education="0";
+120        ELSE Education="1";
+121
+122        IF missing(Self_Employed) THEN Self_Employed=" ";
+123        ELSE IF Self_Employed="Yes" THEN Self_Employed="1";
+124        ELSE Self_Employed="0";
+125
+126        IF missing(Term) THEN Term=.;
+127        IF missing(Credit_History) THEN Credit_History=" ";
+128
+129        IF Area="Urban" THEN Area="0";
+130        ELSE IF Area="Rural" THEN Area="1";
+131        ELSE Area="3";
+132
+133        IF Status="Y" THEN Status="1";
+134        ELSE Status="0";
+135
+136        IF Loan_Amount="0" THEN delete;
+137
+138        /* Create new variable */
+139        TotalIncome= Applicant_Income+Coapplicant_Income;
+140        Debt_ratio= Loan_Amount/TotalIncome;
+141
+142        /* Convert character variable to numeric variable */
+143        GenderN =INPUT(Gender,5.);
+144        MarriedN =INPUT(Married,5.);
+145        DependentsN =INPUT(Dependents,5.);
+146        EducationN =INPUT(Education,5.);
+147        Self_EmployedN =INPUT(Self_Employed,5.);
+148        AreaN =INPUT(Area,5.);
+149        StatusN =INPUT(Status,5.);
+150
+151        /* Drop unnecessary variables */
+152        Drop Gender Married Dependents Education Self_Employed Area Status;
+153
+154        proc print data=loan_cleaned (obs=10);
+NOTE: DATA WORK.LOAN_CLEANED
+
+NOTE: Character values have been converted to numeric values at the places given by: (Line):(Column).
+      127:48   136:16
+
+NOTE: There were 90 observations read from the data set WORK.LOAN.
+NOTE: The data set WORK.LOAN_CLEANED has 88 observations and 14 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+155        run;
+NOTE: PROC PRINT data=WORK.LOAN_CLEANED
+
+NOTE: PROC PRINT completed: 10 observations printed, 14 variables
+156
+157        /* Data correlation */
+158        PROC CORR DATA=loan_cleaned NOPROB;
+159        VAR GenderN MarriedN DependentsN EducationN Self_EmployedN Applicant_Income Coapplicant_Income Term Credit_History TotalIncome Debt_ratio;
+160        WITH Loan_Amount;
+161
+162        PROC CORR DATA=loan_cleaned NOPROB;
+NOTE: PROC CORR data=WORK.LOAN_CLEANED
+
+163        VAR GenderN MarriedN DependentsN EducationN Self_EmployedN Applicant_Income Coapplicant_Income Loan_Amount Term Credit_History TotalIncome Debt_ratio;
+164        WITH StatusN;
+165        RUN;
+NOTE: PROC CORR data=WORK.LOAN_CLEANED
+
+166
+167        /* Regression */
+168        /* Loan Amount (Multiple linear regression) */
+169        /* Stepwise selection */
+170        proc reg data=loan_cleaned;
+171        model Loan_Amount = Applicant_Income Coapplicant_Income Term Credit_History	TotalIncome	Debt_ratio
+172        					GenderN	MarriedN DependentsN EducationN	Self_EmployedN AreaN StatusN/
+173        					selection=stepwise
+174        					slstay=0.05; /* Adjust p value */
+175        		title 'Stepwise selection of loan amount';
+176        run;
+177
+178        /* Build the model */
+179        proc reg data=loan_cleaned;
+NOTE: PROC REG data=WORK.LOAN_CLEANED
+
+NOTE: PROC REG: processed 1 job(s) in batch
+WARNING: PROC REG: no regressor values were produced; the Residual plot was not produced.
+180        model Loan_Amount = TotalIncome	Debt_ratio MarriedN EducationN Self_EmployedN/p cli;
+181        title 'Regression for loan amount';
+182        run;
+183
+184        /* Status (Logistic regression) */
+185        /* Stepwise selection */
+186        proc logistic data=loan_cleaned;
+NOTE: PROC REG data=WORK.LOAN_CLEANED
+
+NOTE: PROC REG: processed 1 job(s) in batch
+187        model StatusN= Applicant_Income Coapplicant_Income Term Credit_History	TotalIncome Loan_Amount	Debt_ratio
+188        			   GenderN MarriedN DependentsN EducationN	Self_EmployedN AreaN /
+189        			   selection=stepwise
+190        			   slentry=0.05
+191        			   slstay=0.01;
+192        run;
+NOTE: PROC LOGISTIC data=WORK.LOAN_CLEANED
+
+193
+194        /* Build the model */
+195        proc logistic data=loan_cleaned;
+196        model StatusN= Credit_History AreaN/ expb lackfit risklimits ctable outroc=roc1;
+197        title 'Regression for status';
+198        run;
+NOTE: PROC LOGISTIC data=WORK.LOAN_CLEANED
+
+WARNING: There is possibly a quasi-complete separation of data points. The maximum likelihood estimate may not exist.
+WARNING: The LOGISTIC procedure continues in spite of the above warning. Results shown are based on the last maximum likelihood iteration. Validity of the model fit is questionable.
+NOTE: OUTROC dataset WORK.ROC1 written with 6 points.
+NOTE: ODS plot written: ./ods_output/logistic_orplot.svg
+NOTE: ODS plot written: ./ods_output/logistic_roccurve.svg
+NOTE: PROC LOGISTIC ODS Graphics generated.
+NOTE: ODS plot written: ./ods_output/reg_diagnostics.svg
+NOTE: ODS plot written: ./ods_output/reg_diagnostics1.svg
+NOTE: ODS plot written: ./ods_output/reg_residuals.svg

@@ -1,0 +1,142 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3          libname mysaslib ".";
+NOTE: Library MYSASLIB assigned path=..
+4
+5          /* 90-row sample of loan_train.xlsx, standing in for the PROC IMPORT of loan_train.csv */
+6          data loan;
+7          infile datalines dsd truncover;
+8          length Gender $6 Married $3 Dependents $2 Education $13 Self_Employed $3 Area $9 Status $1;
+9          input Gender $ Married $ Dependents $ Education $ Self_Employed $ Applicant_Income Coapplicant_Income Loan_Amount Term Credit_History Area $ Status $;
+10         datalines;
+101        ;
+102        run;
+NOTE: DATA WORK.LOAN
+
+NOTE: Processing inline DATALINES (90 lines)
+
+NOTE: The data set WORK.LOAN has 90 observations and 12 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+103
+104        /* cleaning step from Q1.sas, so mysaslib.loan_cleaned exists */
+105        /* Data cleaning */
+106        DATA mysaslib.loan_cleaned ;
+107        SET loan;
+108        IF missing(Gender) THEN Gender=" ";
+109        ELSE IF Gender="Male" THEN Gender="1";
+110        ELSE Gender="0";
+111
+112
+113        IF missing(Married) THEN Married=" ";
+114        ELSE IF Married="Yes" THEN Married="1";
+115        ELSE Married="0";
+116
+117
+118        IF missing(Dependents) THEN Dependents=" ";
+119        ELSE IF Dependents="3+" THEN Dependents="3";
+120
+121        IF Education="Graduate" THEN Education="0";
+122        ELSE Education="1";
+123
+124        IF missing(Self_Employed) THEN Self_Employed=" ";
+125        ELSE IF Self_Employed="Yes" THEN Self_Employed="1";
+126        ELSE Self_Employed="0";
+127
+128        IF missing(Term) THEN Term=.;
+129        IF missing(Credit_History) THEN Credit_History=" ";
+130
+131        IF Area="Urban" THEN Area="0";
+132        ELSE IF Area="Rural" THEN Area="1";
+133        ELSE Area="3";
+134
+135        IF Status="Y" THEN Status="1";
+136        ELSE Status="0";
+137
+138        IF Loan_Amount="0" THEN delete;
+139
+140        /* Create new variable */
+141        TotalIncome= Applicant_Income+Coapplicant_Income;
+142        Debt_ratio= Loan_Amount/TotalIncome;
+143
+144        /* Convert character variable to numeric variable */
+145        GenderN =INPUT(Gender,5.);
+146        MarriedN =INPUT(Married,5.);
+147        DependentsN =INPUT(Dependents,5.);
+148        EducationN =INPUT(Education,5.);
+149        Self_EmployedN =INPUT(Self_Employed,5.);
+150        AreaN =INPUT(Area,5.);
+151        StatusN =INPUT(Status,5.);
+152
+153        /* Drop unnecessary variables */
+154        Drop Gender Married Dependents Education Self_Employed Area Status;
+155
+156
+157        /* Clustering */
+158        /*amount and total income*/
+159        proc standard data = mysaslib.loan_cleaned out = totalincomeAmount mean = 0 std = 1;
+NOTE: DATA MYSASLIB.LOAN_CLEANED
+
+NOTE: Character values have been converted to numeric values at the places given by: (Line):(Column).
+      129:48   138:16
+
+NOTE: There were 90 observations read from the data set WORK.LOAN.
+NOTE: The data set MYSASLIB.LOAN_CLEANED has 88 observations and 14 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+160            var totalincome loan_amount;
+161        run;
+NOTE: PROC STANDARD data=MYSASLIB.LOAN_CLEANED
+
+
+NOTE: There were 88 observations read from the data set MYSASLIB.LOAN_CLEANED.
+NOTE: The data set WORK.TOTALINCOMEAMOUNT has 88 observations and 14 variables.
+NOTE: PROC STANDARD elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+162
+163        proc fastclus data = totalincomeAmount out = amount_cluster
+164        maxclusters=3 maxiter =100;
+165        var totalincome loan_amount;
+166        run;
+NOTE: PROC FASTCLUS data=WORK.TOTALINCOMEAMOUNT maxclusters=3
+
+167
+168        proc sgplot;
+169        	scatter y = loan_amount x=totalincome / group = cluster;
+170        	title 'Relationship between Total Income and Loan Amount';
+171        run;
+NOTE: PROC SGPLOT data=WORK.AMOUNT_CLUSTER
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot.svg
+172
+173         /*amount and ratio*/
+174        proc standard data = mysaslib.loan_cleaned out = ratioAmount mean = 0 std = 1;
+175            var debt_ratio loan_amount;
+176        run;
+NOTE: PROC STANDARD data=MYSASLIB.LOAN_CLEANED
+
+
+NOTE: There were 88 observations read from the data set MYSASLIB.LOAN_CLEANED.
+NOTE: The data set WORK.RATIOAMOUNT has 88 observations and 14 variables.
+NOTE: PROC STANDARD elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+177
+178        proc fastclus data = ratioAmount out = amount_cluster
+179        maxclusters=3 maxiter =100;
+180        var debt_ratio loan_amount;
+181        run;
+NOTE: PROC FASTCLUS data=WORK.RATIOAMOUNT maxclusters=3
+
+182
+183        proc sgplot;
+184        	scatter y = loan_amount x=debt_ratio / group = cluster;
+185        	title 'Relationship between Debit Ratio and Loan Amount';
+186        run;
+NOTE: PROC SGPLOT data=WORK.AMOUNT_CLUSTER
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot1.svg
